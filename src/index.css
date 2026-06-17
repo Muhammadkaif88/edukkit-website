@@ -1,0 +1,1051 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+  /* Fonts */
+  --font-heading: 'Fredoka', sans-serif;
+  --font-body: 'Quicksand', sans-serif;
+  --font-mono: 'Fira Code', monospace;
+
+  /* KiwiCo Inspired Colorful Light Theme */
+  --bg-main: #fbf9f6;
+  /* Warm clean paper-white */
+  --bg-card: #ffffff;
+  /* Crisp white card */
+  --bg-card-hover: #f7f4ee;
+  --bg-input: #f1ede5;
+  --bg-glow: rgba(77, 161, 43, 0.06);
+
+  /* Playful Accents (LEGO/STEM Block Colors) */
+  --accent-cyan: #4da12b;
+  /* Kiwi Green */
+  --accent-purple: #7a32d6;
+  /* Friendly Purple */
+  --accent-orange: #ff781e;
+  /* Bright Orange */
+  --accent-blue: #1e88e5;
+  /* Science Blue */
+  --accent-green: #2ecc71;
+  /* Vibrant Green */
+
+  /* Text Colors */
+  --text-primary: #3c4852;
+  /* Readability Slate */
+  --text-secondary: #707b85;
+  /* Soft Gray */
+  --text-muted: #9faab3;
+  /* Light Gray */
+  --text-bright: #232c33;
+  /* Highlight Title */
+
+  /* Borders & Shadows */
+  --border-glass: rgba(60, 50, 40, 0.1);
+  --border-cyan: rgba(77, 161, 43, 0.25);
+  --border-purple: rgba(122, 50, 214, 0.25);
+  --shadow-box: 0 10px 25px -5px rgba(120, 110, 95, 0.12), 0 8px 12px -6px rgba(120, 110, 95, 0.08);
+  --shadow-button-cyan: 0 4px 14px rgba(77, 161, 43, 0.3);
+  --shadow-button-purple: 0 4px 14px rgba(122, 50, 214, 0.3);
+  --shadow-button-orange: 0 4px 14px rgba(255, 120, 30, 0.3);
+
+  /* Transition Constants (Bouncy elastic spring feeling!) */
+  --transition-speed: 0.3s;
+  --transition-ease: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  
+  /* Brand Logo Gradient Colors */
+  --brand-blue: #008cf0;
+  --brand-purple: #c814f0;
+  --theme-gradient: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-purple) 100%);
+}
+
+/* Global Reset & Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-cyan) #eae6db;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* Dotted paper background grid (STEM classroom feeling) */
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(77, 161, 43, 0.04) 0%, transparent 45%),
+    radial-gradient(circle at 90% 80%, rgba(122, 50, 214, 0.04) 0%, transparent 45%),
+    radial-gradient(rgba(180, 170, 150, 0.15) 1.5px, transparent 1.5px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--text-bright);
+  letter-spacing: -0.01em;
+}
+
+p {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+a {
+  color: var(--accent-blue);
+  text-decoration: none;
+  transition: all var(--transition-speed) var(--transition-ease);
+}
+
+/* Friendly Card Panel Utility */
+.glass-panel {
+  background: var(--bg-card);
+  border: 2px solid var(--border-glass);
+  border-radius: 20px;
+  box-shadow: var(--shadow-box);
+  transition: border-color var(--transition-speed), transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.glass-panel:hover {
+  border-color: rgba(60, 50, 40, 0.18);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -5px rgba(120, 110, 95, 0.16), 0 10px 16px -6px rgba(120, 110, 95, 0.12);
+}
+
+/* Playful Bouncy Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all var(--transition-speed) var(--transition-ease);
+  border: 2px solid transparent;
+  outline: none;
+  text-align: center;
+  justify-content: center;
+}
+
+.btn:active {
+  transform: scale(0.95) translateY(0);
+}
+
+.btn-cyan {
+  background: var(--theme-gradient);
+  color: #ffffff;
+  border: none;
+}
+
+.btn-cyan:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(122, 50, 214, 0.4);
+  background: linear-gradient(135deg, #5bb339 0%, #8c45e8 100%);
+}
+
+.btn-purple {
+  background-color: var(--accent-purple);
+  color: #ffffff;
+}
+
+.btn-purple:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-button-purple);
+  background-color: #8c45e8;
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 2px solid var(--border-glass);
+  color: var(--text-primary);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  background: rgba(30, 136, 229, 0.05);
+  transform: translateY(-2px);
+}
+
+/* Main Layout Grid */
+.container {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-padding {
+  padding: 80px 0;
+}
+
+/* 3D Viewport Layout (Toy Laboratory) */
+.viewport-3d {
+  position: relative;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  width: 100%;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 3px solid var(--border-glass);
+  background: radial-gradient(circle at center, #ffffff 0%, #f3ede2 100%);
+  box-shadow: var(--shadow-box);
+}
+
+.grid-floor {
+  position: absolute;
+  bottom: 0;
+  width: 200%;
+  height: 200%;
+  background-image:
+    linear-gradient(rgba(77, 161, 43, 0.06) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(77, 161, 43, 0.06) 2px, transparent 2px);
+  background-size: 40px 40px;
+  transform: rotateX(75deg) translateY(-50%) translateZ(-40px);
+  transform-origin: center bottom;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* 3D Robotic Arm Elements (LEGO block style!) */
+.robot-arm-container {
+  position: relative;
+  width: 250px;
+  height: 250px;
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease-out;
+}
+
+.arm-base {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 80px;
+  height: 30px;
+  background: #3c4852;
+  border: 3px solid var(--accent-cyan);
+  border-radius: 10px;
+  transform: translateX(-50%) translateZ(0);
+  transform-style: preserve-3d;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.arm-segment {
+  position: absolute;
+  transform-origin: center bottom;
+  transform-style: preserve-3d;
+  background: linear-gradient(to top, #e2e8f0, #cbd5e1);
+  border: 2px solid #94a3b8;
+}
+
+.arm-link-1 {
+  bottom: 26px;
+  left: calc(50% - 12px);
+  width: 24px;
+  height: 90px;
+  border-radius: 12px;
+}
+
+.arm-link-2 {
+  bottom: 80px;
+  left: calc(50% - 10px);
+  width: 20px;
+  height: 80px;
+  border-radius: 10px;
+}
+
+.arm-joint {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  background: radial-gradient(circle, var(--accent-orange) 30%, #e28743 80%);
+  border: 3px solid #3c4852;
+  border-radius: 50%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  box-shadow: 0 4px 10px rgba(255, 120, 30, 0.2);
+}
+
+.joint-1 {
+  bottom: 15px;
+}
+
+.joint-2 {
+  bottom: 74px;
+}
+
+.arm-gripper {
+  position: absolute;
+  bottom: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 20px;
+  transform-style: preserve-3d;
+}
+
+.gripper-jaw {
+  position: absolute;
+  width: 8px;
+  height: 20px;
+  background: var(--accent-purple);
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.gripper-left {
+  left: 6px;
+  transform-origin: top right;
+}
+
+.gripper-right {
+  right: 6px;
+  transform-origin: top left;
+}
+
+/* Animations */
+@keyframes bounceGlow {
+
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 10px rgba(77, 161, 43, 0.2);
+  }
+
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 20px rgba(77, 161, 43, 0.4);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+.glow-pulse {
+  animation: bounceGlow 2.5s infinite ease-in-out;
+}
+
+.float-anim {
+  animation: float 4.5s infinite ease-in-out;
+}
+
+/* Responsive Customization */
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 50px 0;
+  }
+
+  .viewport-3d {
+    height: 300px;
+  }
+}
+
+/* 3D Animated Robotic Movements & Cards */
+.tilt-card {
+  transition: transform 0.4s var(--transition-ease), box-shadow 0.4s var(--transition-ease), border-color 0.4s;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.tilt-card:hover {
+  transform: translateY(-8px) rotateX(6deg) rotateY(-4deg) !important;
+  border-color: var(--accent-cyan) !important;
+  box-shadow: 0 18px 40px -10px rgba(120, 110, 95, 0.2), 0 12px 20px -10px rgba(120, 110, 95, 0.15);
+}
+
+.tilt-card .inner-3d {
+  transform: translateZ(30px);
+  transition: transform 0.4s var(--transition-ease);
+}
+
+/* 3D Toy Brick Cube */
+.toy-brick-3d {
+  width: 40px;
+  height: 40px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: spin3D 8s infinite linear;
+}
+@keyframes spin3D {
+  0% { transform: rotateX(0deg) rotateY(0deg); }
+  100% { transform: rotateX(360deg) rotateY(360deg); }
+}
+.toy-brick-3d .face {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background: rgba(0, 126, 253, 0.85);
+  border: 1.5px solid #ffffff;
+  border-radius: 4px;
+}
+.toy-brick-3d .front  { transform: translateZ(20px); background: #007efd; }
+.toy-brick-3d .back   { transform: rotateY(180deg) translateZ(20px); background: #0056b3; }
+.toy-brick-3d .left   { transform: rotateY(-90deg) translateZ(20px); background: #7a32d6; }
+.toy-brick-3d .right  { transform: rotateY(90deg) translateZ(20px); background: #ff781e; }
+.toy-brick-3d .top    { transform: rotateX(90deg) translateZ(20px); background: #3ca23c; }
+.toy-brick-3d .bottom { transform: rotateX(-90deg) translateZ(20px); background: #ffbe0b; }
+
+/* 3D Processor Board */
+.proc-board-3d {
+  width: 44px;
+  height: 28px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: pitch3D 6s infinite ease-in-out;
+}
+@keyframes pitch3D {
+  0%, 100% { transform: rotateX(20deg) rotateY(-15deg); }
+  50% { transform: rotateX(35deg) rotateY(15deg); }
+}
+.proc-board-3d .pcb {
+  width: 44px;
+  height: 28px;
+  background: #28a745;
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 3px;
+  position: absolute;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  transform-style: preserve-3d;
+}
+.proc-board-3d .chip {
+  width: 14px;
+  height: 14px;
+  background: #111827;
+  border: 1.2px solid var(--accent-orange);
+  position: absolute;
+  top: 7px;
+  left: 15px;
+  transform: translateZ(3px);
+  box-shadow: 0 0 6px var(--accent-orange);
+}
+
+/* 3D Mechanical Hinge */
+.hinge-3d {
+  width: 20px;
+  height: 44px;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(20deg) rotateY(-10deg);
+  margin-top: 6px;
+}
+.hinge-3d .bar {
+  width: 16px;
+  height: 30px;
+  background: #707b85;
+  border: 1px solid #fff;
+  border-radius: 3px;
+  transform-origin: bottom center;
+  animation: flexHinge 3s infinite ease-in-out;
+}
+@keyframes flexHinge {
+  0%, 100% { transform: rotateX(0deg); }
+  50% { transform: rotateX(-50deg); }
+}
+.hinge-3d .joint {
+  width: 20px;
+  height: 20px;
+  background: var(--accent-orange);
+  border-radius: 50%;
+  position: absolute;
+  bottom: -10px;
+  left: -2px;
+  border: 2px solid #3c4852;
+}
+
+/* 3D Interactive Mascot Companion */
+.robot-3d-scene {
+  width: 100%;
+  height: 320px;
+  perspective: 1000px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.robot-3d-model {
+  width: 120px;
+  height: 180px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: hoverMascot 4s infinite ease-in-out;
+  transition: transform 0.1s ease-out;
+}
+
+@keyframes hoverMascot {
+  0%, 100% { transform: translateY(0px) rotateY(0deg); }
+  50% { transform: translateY(-8px) rotateY(5deg); }
+}
+
+/* Robot Head */
+.mascot-head-3d {
+  width: 70px;
+  height: 54px;
+  position: absolute;
+  left: 25px;
+  top: 10px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 2.5px solid #3c4852;
+  transform-style: preserve-3d;
+  animation: bobHead 3s infinite ease-in-out;
+  transform-origin: bottom center;
+  z-index: 10;
+}
+
+@keyframes bobHead {
+  0%, 100% { transform: rotateX(0deg) rotateZ(0deg); }
+  50% { transform: rotateX(-6deg) rotateZ(2deg); }
+}
+
+.mascot-head-3d .face-plate {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  background: #232c33;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 8px;
+}
+
+.mascot-head-3d .eye {
+  width: 10px;
+  height: 10px;
+  background: #00f0ff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #00f0ff;
+  animation: blinkMascot 4s infinite;
+}
+
+@keyframes blinkMascot {
+  0%, 48%, 52%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.1); }
+}
+
+.mascot-head-3d .antenna {
+  position: absolute;
+  top: -16px;
+  left: 31px;
+  width: 4px;
+  height: 16px;
+  background: #3c4852;
+  transform-origin: bottom center;
+}
+
+.mascot-head-3d .antenna-tip {
+  position: absolute;
+  top: -6px;
+  left: -2px;
+  width: 8px;
+  height: 8px;
+  background: var(--accent-orange);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent-orange);
+  animation: glowOrange 1.5s infinite alternate;
+}
+
+@keyframes glowOrange {
+  0% { opacity: 0.6; }
+  100% { opacity: 1; box-shadow: 0 0 12px var(--accent-orange); }
+}
+
+/* Robot Body */
+.mascot-body-3d {
+  width: 80px;
+  height: 80px;
+  position: absolute;
+  left: 20px;
+  top: 66px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 2.5px solid #3c4852;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.mascot-body-3d .chest-panel {
+  width: 48px;
+  height: 38px;
+  background: rgba(0, 126, 253, 0.05);
+  border: 1.5px solid var(--accent-cyan);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 4px;
+}
+
+.mascot-body-3d .chest-bar {
+  height: 4px;
+  background: var(--accent-cyan);
+  border-radius: 2px;
+  animation: barFlow 2s infinite linear;
+}
+.mascot-body-3d .chest-bar:nth-child(2) {
+  animation-delay: 0.5s;
+  background: var(--accent-purple);
+}
+.mascot-body-3d .chest-bar:nth-child(3) {
+  animation-delay: 1s;
+  background: var(--accent-orange);
+}
+
+@keyframes barFlow {
+  0%, 100% { width: 30%; }
+  50% { width: 90%; }
+}
+
+/* Robot Arms */
+.mascot-arm-3d {
+  position: absolute;
+  width: 14px;
+  height: 52px;
+  background: #ffffff;
+  border: 2.5px solid #3c4852;
+  border-radius: 8px;
+  top: 72px;
+  transform-origin: top center;
+  z-index: 4;
+}
+
+.mascot-arm-left {
+  left: 4px;
+  animation: armSwingLeft 4s infinite ease-in-out;
+}
+
+.mascot-arm-right {
+  right: 4px;
+  animation: armWaveRight 3s infinite ease-in-out;
+}
+
+@keyframes armSwingLeft {
+  0%, 100% { transform: rotate(20deg); }
+  50% { transform: rotate(-5deg); }
+}
+
+@keyframes armWaveRight {
+  0%, 100% { transform: rotate(-20deg); }
+  50% { transform: rotate(-120deg) translateY(-2px); }
+}
+
+/* Robot Base Wheels */
+.mascot-wheel-3d {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  background: #3c4852;
+  border: 2.5px solid #232c33;
+  border-radius: 50%;
+  bottom: 6px;
+  z-index: 6;
+}
+.mascot-wheel-left {
+  left: 14px;
+  animation: rollWheel 3s infinite linear;
+}
+.mascot-wheel-right {
+  right: 14px;
+  animation: rollWheel 3s infinite linear;
+}
+
+@keyframes rollWheel {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Flowing current dashes (Circuit Simulator) */
+.flowing-wire-path {
+  stroke-dasharray: 8 12;
+  animation: dashFlow 1s linear infinite !important;
+}
+@keyframes dashFlow {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Pulsing Electrons */
+.electron-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffbe0b;
+  box-shadow: 0 0 10px #ffbe0b, 0 0 18px #ffbe0b;
+  offset-rotate: auto;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Gear Spin Animation */
+.gear-rotate-cw {
+  animation: rotateGear 12s linear infinite;
+  transform-origin: center;
+}
+.gear-rotate-ccw {
+  animation: rotateGearRev 8s linear infinite;
+  transform-origin: center;
+}
+@keyframes rotateGear {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes rotateGearRev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+/* Expressive Quiz Companion Robot Face */
+.quiz-mascot-head {
+  width: 90px;
+  height: 80px;
+  background: #ffffff;
+  border: 3px solid #3c4852;
+  border-radius: 18px;
+  position: relative;
+  box-shadow: var(--shadow-box), 0 0 20px rgba(0, 126, 253, 0.05);
+  animation: quizMascotHover 3s infinite ease-in-out;
+  transform-style: preserve-3d;
+}
+
+@keyframes quizMascotHover {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+
+.quiz-mascot-screen {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  background: #1e293b;
+  border-radius: 10px;
+  border: 1.5px solid rgba(0, 240, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: inset 0 0 12px rgba(0,0,0,0.6);
+}
+
+.quiz-mascot-eyes-container {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  height: 24px;
+}
+
+.quiz-mascot-eye-left, .quiz-mascot-eye-right {
+  width: 14px;
+  height: 14px;
+  background: #00f0ff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #00f0ff;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Expressions styling */
+.quiz-eye-happy {
+  border-radius: 50% 50% 0 0 !important;
+  height: 10px !important;
+  transform: scaleY(1.4) translateY(-2px);
+}
+.quiz-eye-sad {
+  border-radius: 0 0 50% 50% !important;
+  height: 10px !important;
+  transform: translateY(2px);
+  background: #ff5a5f !important;
+  box-shadow: 0 0 10px #ff5a5f !important;
+}
+.quiz-eye-thinking {
+  height: 4px !important;
+  width: 16px !important;
+  border-radius: 2px !important;
+  transform: rotate(10deg);
+  background: var(--accent-orange) !important;
+  box-shadow: 0 0 10px var(--accent-orange) !important;
+}
+.quiz-eye-thinking.quiz-mascot-eye-right {
+  transform: rotate(-10deg);
+}
+
+.quiz-mascot-mouth {
+  width: 24px;
+  height: 3px;
+  background: #00f0ff;
+  border-radius: 2px;
+  margin-top: 10px;
+  box-shadow: 0 0 6px #00f0ff;
+  transition: all 0.3s ease;
+}
+
+.quiz-mouth-happy {
+  height: 8px !important;
+  border-radius: 0 0 12px 12px !important;
+  background: #00f0ff !important;
+}
+
+.quiz-mouth-sad {
+  height: 6px !important;
+  border-radius: 12px 12px 0 0 !important;
+  background: #ff5a5f !important;
+  box-shadow: 0 0 6px #ff5a5f !important;
+}
+
+.quiz-mouth-thinking {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background: var(--accent-orange) !important;
+  box-shadow: 0 0 6px var(--accent-orange) !important;
+}
+
+/* Spark Particle Explosion Animation */
+@keyframes flySpark {
+  0% {
+    transform: translate(-50%, -50%) scale(1.5) translate(0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.2) translate(var(--dx), var(--dy));
+    opacity: 0;
+  }
+}
+
+.spark-particle {
+  position: absolute;
+  top: 140px;
+  left: 520px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff781e;
+  box-shadow: 0 0 8px #ff781e, 0 0 14px #ff5a5f;
+  animation: flySpark 0.7s forwards cubic-bezier(0.1, 0.8, 0.3, 1);
+  pointer-events: none;
+  z-index: 15;
+}
+
+/* Rover Tilting and Spinning Animations */
+@keyframes roverWobble {
+  0%, 100% { transform: scale(1) rotateX(10deg); }
+  50% { transform: scale(1.04) rotateX(22deg); }
+}
+
+@keyframes roverVictory {
+  0% { transform: scale(1) rotate(0deg) rotateX(0deg); }
+  50% { transform: scale(1.25) rotate(180deg) rotateX(45deg); }
+  100% { transform: scale(1) rotate(360deg) rotateX(0deg); }
+}
+
+.rover-moving-anim {
+  animation: roverWobble 0.6s infinite ease-in-out;
+}
+
+.rover-success-spin {
+  animation: roverVictory 1.2s ease-in-out 2 alternate;
+}
+
+/* Pulsing Sonar Radar Sweeps */
+@keyframes sonarPulse {
+  0% { transform: scale(0.6); opacity: 0.85; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+.sonar-ring {
+  position: absolute;
+  border: 1.5px solid var(--accent-cyan);
+  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  animation: sonarPulse 1.4s infinite linear;
+}
+.sonar-ring-2 {
+  animation-delay: 0.7s;
+}
+
+/* Upgraded Hero Section CSS Telemetries and HUD elements */
+.hud-dashboard-header {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  border-bottom: 1px dashed var(--border-glass);
+  padding-bottom: 14px;
+}
+
+.hud-metric {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.hud-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.glow-green {
+  background-color: var(--accent-cyan);
+  box-shadow: 0 0 6px var(--accent-cyan), 0 0 12px var(--accent-cyan);
+  animation: glowPulseLight 1.5s infinite alternate;
+}
+
+.glow-blue {
+  background-color: var(--accent-blue);
+  box-shadow: 0 0 6px var(--accent-blue), 0 0 12px var(--accent-blue);
+  animation: glowPulseLight 1.8s infinite alternate;
+}
+
+.glow-purple {
+  background-color: var(--accent-purple);
+  box-shadow: 0 0 6px var(--accent-purple), 0 0 12px var(--accent-purple);
+  animation: glowPulseLight 2.1s infinite alternate;
+}
+
+@keyframes glowPulseLight {
+  0% { opacity: 0.45; }
+  100% { opacity: 1; }
+}
+
+.hero-grid-overlay-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background-image: 
+    linear-gradient(rgba(180, 170, 150, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(180, 170, 150, 0.05) 1px, transparent 1px);
+  background-size: 30px 30px;
+  z-index: 1;
+  opacity: 0.65;
+}
+
+.hero-stats-value {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---- MOBILE RESPONSIVENESS OVERRIDES ---- */
+@media (max-width: 768px) {
+  /* Fix container padding */
+  .container {
+    padding: 0 16px;
+  }
+  
+  /* Hero Section Typography and layout */
+  .hero-section h1 {
+    font-size: 32px !important;
+  }
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .hero-actions .btn {
+    width: 100%;
+  }
+  .hud-dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  /* Course Overview Columns */
+  .course-overview-grid {
+    flex-direction: column !important;
+  }
+  .course-overview-grid > div {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    padding: 30px 20px !important;
+  }
+  
+  /* Student Showcase */
+  .project-card {
+    margin-bottom: 16px;
+  }
+  
+  /* Timeline */
+  .timeline-container {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  .timeline-step {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 16px;
+  }
+  
+  /* Robot Canvas / Sandbox */
+  .viewport-3d {
+    height: 250px !important;
+  }
+  
+  /* Accreditation Banner */
+  .glass-panel[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+    gap: 30px !important;
+  }
+  
+  /* Kit Showroom Tabs */
+  .showroom-tabs {
+    flex-wrap: wrap;
+  }
+  
+  /* Circuit Lab */
+  .circuit-workspace {
+    grid-template-columns: 1fr !important;
+  }
+}
