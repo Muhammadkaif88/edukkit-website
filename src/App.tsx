@@ -194,6 +194,16 @@ const App: React.FC = () => {
                     0%, 100% { opacity: 0.4; filter: drop-shadow(0 0 4px currentColor); }
                     50% { opacity: 0.8; filter: drop-shadow(0 0 10px currentColor); }
                   }
+                  @keyframes robot-walk-across {
+                    0% { left: -150px; }
+                    100% { left: 110%; }
+                  }
+                  @keyframes robot-waddle {
+                    0%, 100% { transform: translateY(0) rotate(-4deg); }
+                    25% { transform: translateY(-15px) rotate(0deg); }
+                    50% { transform: translateY(0) rotate(4deg); }
+                    75% { transform: translateY(-15px) rotate(0deg); }
+                  }
                 `}</style>
                 {/* Circuit paths */}
                 <svg width="100%" height="100%" style={{ position: 'absolute' }}>
@@ -364,6 +374,28 @@ const App: React.FC = () => {
                     <div style={{ fontSize: '11px', color: 'rgba(255, 255, 255, 0.7)', textTransform: 'uppercase', fontWeight: 600 }}>Progressive Levels</div>
                   </div>
                 </div>
+              </div>
+
+              {/* Animated Cute Walking Robot Image */}
+              <div style={{
+                position: 'absolute',
+                bottom: '-5px',
+                left: '-150px',
+                zIndex: 4,
+                pointerEvents: 'none',
+                animation: 'robot-walk-across 25s linear infinite'
+              }}>
+                <img 
+                  src="/cute-robot-hq.png" 
+                  alt="Cute Walking Robot" 
+                  style={{ 
+                    height: '150px', 
+                    width: 'auto', 
+                    objectFit: 'contain',
+                    transformOrigin: 'bottom center',
+                    animation: 'robot-waddle 0.9s ease-in-out infinite'
+                  }} 
+                />
               </div>
             </section>
 
